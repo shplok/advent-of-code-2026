@@ -23,6 +23,11 @@ def red_distance(inputL):
 def max_rearrange(inputL):
     # rearrange program to maximize
     # start on red, use up all reds, then go to max (farthest away), and do that too
+    curr = mapping["r"]
+    max_dist = 0
+    ch = 0 
+
+    cnt += (inputL.count("r") * 6) + 5 + (inputL.count("v") * 6) + 5 + (inputL.count(""))
 
 
 def main():
