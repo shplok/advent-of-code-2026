@@ -21,18 +21,26 @@ def red_distance(inputL):
     return cnt
 
 def max_rearrange(inputL):
+    rev_mapping = {"r":0, "v":5, "b":4, "g":3, "y":2, "o":1}
     # rearrange program to maximize
     # start on red, use up all reds, then go to max (farthest away), and do that too
-    curr = mapping["r"]
-    max_dist = 0
-    ch = 0 
-
-    cnt += (inputL.count("r") * 6) + 5 + (inputL.count("v") * 6) + 5 + (inputL.count(""))
+    cnt = 0
+    curr = "r"
+    for key in rev_mapping:
+        if key in inputL:
+            if key == curr:
+                cnt += inputL.count(key) * 6
+            else:
+                cnt += (rev_mapping[key] - rev_mapping[curr]) % 6 + ((inputL.count(key) - 1) * 6)
+            curr = key
+            
+    return cnt
 
 
 def main():
     inputL = load_input("input.txt")
-    print(red_distance(inputL))
+    print(f"{red_distance(inputL)} \n")
+    print(f"{max_rearrange(inputL)} \n")
 
 
 if __name__ == '__main__':
