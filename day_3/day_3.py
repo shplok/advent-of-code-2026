@@ -25,13 +25,40 @@ def count_squares(inputL):
     return cnt
 
 def count_squares_with_rotation(inputL):
-    return
+    found = set()
+    rows = len(inputL)
+    cols = len(inputL[0])
+    allem = []
+    
+    for row in range(rows):
+        for col in range(cols):
+            if inputL[row][col] == '#':
+                allem.append((row,col))
+
+    trees = set(allem)
+    
+    for i, (r1, c1) in enumerate(allem):
+        for j in range(i + 1, len(allem)):
+            r2, c2 = allem[j]
+            dr = r2 - r1
+            dc = c2 - c1
+
+            if (r2 - dc, c2 + dr) in trees and (r1 - dc, c1 + dr) in trees:
+                corners = tuple(sorted([(r1, c1), (r2, c2), (r2 - dc, c2 + dr), (r1 - dc, c1 + dr)]))
+                found.add(corners)
+
+            if (r2 + dc, c2 - dr) in trees and (r1 + dc, c1 - dr) in trees:
+                corners = tuple(sorted([(r1, c1), (r2, c2), (r2 + dc, c2 - dr), (r1 + dc, c1 - dr)]))
+                found.add(corners)
+
+    return len(found)
 
 
 def main():
     inputL = load_input("input.txt")
     print(f" rows: {len(inputL)}, cols: {len(inputL[0])}")
     print(count_squares(inputL))
+    print(count_squares_with_rotation(inputL))
 
 if __name__ == '__main__':
     main()
