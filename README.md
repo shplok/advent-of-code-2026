@@ -1,1 +1,1 @@
-# advent-of-code-2026
+my mediocre solutions for AoC 2026
