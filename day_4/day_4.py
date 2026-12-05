@@ -29,7 +29,7 @@ def repair_barcode(inputL):
         m = len(inputL[i])
         
         model = LpProblem('minimize_turns', LpMinimize)
-        solver = getSolver('PULP_CBC_CMD') # no idea what this solver is
+        solver = getSolver('PULP_CBC_CMD', msg=False) # no idea what this solver is
 
         for j in range(m):
             pick.append(model.add_variable(f'L_{j}', cat=LpBinary))
@@ -53,7 +53,7 @@ def repair_barcode(inputL):
     
 
 def main():
-    inputL = load_input("test.txt")
+    inputL = load_input("input.txt")
     print(repair_barcode(inputL))
 
 if __name__ == '__main__':
