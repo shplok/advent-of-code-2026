@@ -1,3 +1,4 @@
+from collections import deque
 from itertools import product
 import re
 
@@ -12,8 +13,7 @@ def int_to_list(value):
     return [int(i) for i in str(value)]
 
 def append_value(total: list, value_to_append: int) -> list:
-    total.append(value_to_append)
-    return total
+    return total + [value_to_append]
 
 def multiply_by(total, value):
     val = list_to_int(total) * int(value)
@@ -25,10 +25,7 @@ def divide_by(total, value):
 
 def replace_instance(total, A, B):
     a_val, b_val = int(A), int(B)
-    for num in range(len(total)):
-        if total[num] == a_val:
-            total[num] = b_val
-    return total
+    return [b_val if d == a_val else d for d in total]
 
 def to_octal(total):
     val = list_to_int(total)
@@ -54,19 +51,25 @@ def has_relevant_token(combo):
 
 def apply_button(digits, button):
     if button.isdigit():
-        return append_value(digits, int(button))
-    if button.startswith("*"):
-        return multiply_by(digits, button[1:])
-    if button.startswith("/"):
-        return divide_by(digits, button[1:])
-    if "->" in button:
+        candidate = append_value(digits, int(button))
+    elif button.startswith("*"):
+        candidate = multiply_by(digits, button[1:])
+    elif button.startswith("/"):
+        candidate = divide_by(digits, button[1:])
+    elif "->" in button:
         src, dst = button.split("->", 1)
-        return replace_instance(digits, src, dst)
-    if button == "oct":
-        return to_octal(digits)
-    if button == "bksp":
-        return backspace(digits)
-    return digits
+        candidate = replace_instance(digits, src, dst)
+    elif button == "oct":
+        candidate = to_octal(digits)
+    elif button == "bksp":
+        candidate = backspace(digits)
+    else:
+        candidate = digits
+
+    if len(candidate) > 4 or list_to_int(candidate) > 9999:
+        return digits
+
+    return candidate
     
 #-------------------------------------------------------------#
 
@@ -80,10 +83,32 @@ def fancy_microwave(input_tokens):
             reachable.add(list_to_int(screen))
     return sum(reachable)
 
+def fancy_microwave_part2(input_tokens):
+    start = (0,)
+    visited = {start}
+    queue = deque([start])
+    reachable_values = {0}
+
+    while queue:
+        state = queue.popleft()
+        current_digits = list(state)
+
+        for button in input_tokens:
+            next_digits = apply_button(current_digits, button)
+            next_state = tuple(next_digits)
+
+            if next_state not in visited:
+                visited.add(next_state)
+                queue.append(next_state)
+                reachable_values.add(list_to_int(next_digits))
+
+    return sum(reachable_values)
+
 
 def main():
     inputL = load_input("input.txt")
     print(fancy_microwave(inputL))
+    print(fancy_microwave_part2(inputL))
 
 if __name__ == '__main__':
     main()
