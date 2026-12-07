@@ -98,8 +98,8 @@ def fancy_microwave_part2(input_tokens):
             next_state = tuple(next_digits)
 
             if next_state not in visited:
-                visited.add(next_state)
-                queue.append(next_state)
+                visited.add(next_state) # type: ignore
+                queue.append(next_state) # type: ignore
                 reachable_values.add(list_to_int(next_digits))
 
     return sum(reachable_values)
